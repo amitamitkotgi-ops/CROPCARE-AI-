@@ -1,0 +1,2 @@
+"""CROPCARE AI application package."""
+
