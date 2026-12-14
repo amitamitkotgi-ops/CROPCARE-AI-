@@ -1,0 +1,23 @@
+# CROPCARE AI — Linux CPU Backend Dependencies (Render / Production Containers)
+# Excludes Windows CUDA (+cu130) wheels and desktop OpenCV / Streamlit packages.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.5.0
+torchvision>=0.20.0
+fastapi==0.162.5
+uvicorn[standard]>=0.30.0
+pydantic==2.14.3
+SQLAlchemy==2.1.8
+pillow==13.0.0
+opencv-python-headless>=4.10.0
+numpy==2.4.6
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.17.1
+joblib==1.6.0
+matplotlib==3.11.2
+requests==2.34.2
+python-dotenv==1.2.4
+python-multipart==0.0.33
+PyYAML==6.0.3
+openai==3.66.0
+google-genai==3.6.1

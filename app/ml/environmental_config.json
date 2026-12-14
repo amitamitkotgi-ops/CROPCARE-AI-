@@ -1,0 +1,215 @@
+{
+  "_meta": {
+    "version": "3.0.0",
+    "module": "environmental_intelligence",
+    "created_at": "2026-11-13",
+    "disclaimer": "Environmental suitability indices are provisional, research-grade indicators of macroclimatic favourability and DO NOT constitute a biological diagnosis or confirmation of active pathogen infection. Macroclimatic grid estimates do not substitute for in-canopy microclimate or direct leaf wetness measurements.",
+    "cautious_statement": "Weather conditions favourable for disease development do not guarantee disease presence, nor does low environmental favourability guarantee absence of disease. All disease rules are currently research-pending awaiting regional field calibration."
+  },
+  "provider": {
+    "name": "Open-Meteo",
+    "attribution": "Weather data provided by Open-Meteo.com under CC BY 4.0 license.",
+    "attribution_url": "https://open-meteo.com/",
+    "license": "CC BY 4.0",
+    "commercial_use": false,
+    "api_endpoints": {
+      "forecast": "https://api.open-meteo.com/v1/forecast",
+      "archive_reanalysis": "https://archive-api.open-meteo.com/v1/archive"
+    },
+    "free_tier_limits": {
+      "calls_per_minute": 600,
+      "calls_per_hour": 5000,
+      "calls_per_day": 10000,
+      "note": "Free tier is strictly non-commercial. Excessive queries or multi-week historical queries may be rate-limited."
+    }
+  },
+  "data_provenance": {
+    "observed": {
+      "source_description": "First-hour analysis/assimilation steps from operational numerical weather prediction model runs via Open-Meteo past_days parameter.",
+      "models": ["ECMWF IFS", "DWD ICON", "GFS"],
+      "spatial_resolution": "Varies by region and model (1 km to 11 km grid; not field-level or canopy-level microclimate)",
+      "latency_hours": 1
+    },
+    "forecast": {
+      "source_description": "Seamless ensemble and deterministic forecast cycles via Open-Meteo forecast API.",
+      "horizon_days": 7,
+      "temporal_resolution": "hourly"
+    },
+    "historical_reanalysis": {
+      "source_description": "ERA5 (0.25 deg) and ERA5-Land (0.1 deg) reanalysis archive via Open-Meteo archive API. Used only when long-term multi-year reanalysis is required.",
+      "status": "reserved_for_historical_research"
+    }
+  },
+  "supported_variables": {
+    "temperature_2m": {
+      "description": "Air temperature at 2 metres above ground level",
+      "unit": "celsius",
+      "valid_min": -40.0,
+      "valid_max": 60.0
+    },
+    "relative_humidity_2m": {
+      "description": "Relative humidity at 2 metres above ground level",
+      "unit": "percent",
+      "valid_min": 0.0,
+      "valid_max": 100.0,
+      "note": "2m ambient RH is NOT equivalent to in-canopy relative humidity or leaf wetness duration."
+    },
+    "precipitation": {
+      "description": "Total precipitation (rain + showers + snow) accumulated in the preceding hour",
+      "unit": "mm",
+      "valid_min": 0.0,
+      "valid_max": 500.0
+    },
+    "wind_speed_10m": {
+      "description": "Wind speed at 10 metres above ground level",
+      "unit": "m/s",
+      "valid_min": 0.0,
+      "valid_max": 100.0
+    },
+    "cloud_cover": {
+      "description": "Total cloud cover across all altitude levels",
+      "unit": "percent",
+      "valid_min": 0.0,
+      "valid_max": 100.0
+    }
+  },
+  "location_and_privacy": {
+    "coordinate_precision_decimals": 2,
+    "approximate_resolution_km": 1.1,
+    "location_consent_required": true,
+    "consent_scope": [
+      "Persisting 2-decimal-place approximate coordinates in local database",
+      "Transmitting approximate coordinates to external Open-Meteo API",
+      "Returning approximate coordinates in client-facing API responses"
+    ],
+    "privacy_warning": "Truncation/rounding to 2 decimal places reduces precision to ~1.1 km but does not guarantee absolute anonymity."
+  },
+  "assessment_configuration": {
+    "engine_version": "3.0.0",
+    "observation_window_hours": 24,
+    "extended_window_hours": 72,
+    "stale_data_threshold_hours": 6,
+    "minimum_hourly_coverage_ratio": 0.80,
+    "rule_outcome_types": [
+      "matched",
+      "not_matched",
+      "not_evaluable"
+    ],
+    "risk_levels": [
+      "Low",
+      "Moderate",
+      "High",
+      "Indeterminate"
+    ]
+  },
+  "disease_rules": {
+    "tomato_late_blight": {
+      "pathogen": "Phytophthora infestans",
+      "status": "research_pending",
+      "status_reason": "Wallin (1962) Disease Severity Value (DSV) system was developed specifically for potato late blight in temperate North American climates and requires measured in-canopy leaf wetness duration and continuous RH >= 90%. Adapting Wallin DSV directly to Indian tomato crops using 2m ambient macroclimatic data is unvalidated in peer-reviewed agronomic literature for this region. Rule remains research-pending until calibrated against Indian field data.",
+      "research_sources": [
+        "Wallin, J. R. (1962). Summary of recent progress in predicting late blight in Wisconsin and Minnesota. Am. Potato J., 39: 306-312.",
+        "Krause, R. A., Massie, L. B., & Hyre, R. A. (1975). Blitecast: a computerized forecast of potato late blight. Plant Dis. Rep., 59: 95-98.",
+        "Fry, W. E. (2008). Phytophthora infestans: the plant (and R gene) destroyer. Mol. Plant Pathol., 9(3): 385-402."
+      ],
+      "required_variables": [
+        "temperature_2m",
+        "relative_humidity_2m",
+        "precipitation"
+      ],
+      "limitations": "Open-Meteo provides 2m ambient temperature and relative humidity at regional grid resolution (1-11 km). It does not measure in-canopy leaf wetness duration or continuous dew periods required by the Wallin system.",
+      "provisional_environmental_parameters": {
+        "temp_favorable_min_c": 10.0,
+        "temp_favorable_max_c": 24.0,
+        "temp_optimum_min_c": 12.0,
+        "temp_optimum_max_c": 18.0,
+        "humidity_critical_pct": 90.0,
+        "note": "Parameters preserved solely as research references. Not validated for active infection prediction on tomato in India."
+      }
+    },
+    "tomato_early_blight": {
+      "pathogen": "Alternaria solani",
+      "status": "research_pending",
+      "status_reason": "While Rotem (1994) and Madden et al. (1978) document thermal and wetness biology for Alternaria solani on tomato, infection strictly requires leaf wetness duration (9-15 continuous hours of free water or near-saturation RH >= 96-100%). Ambient 2m relative humidity of 75-86% from numerical weather models does not establish leaf wetness, and no empirical field calibration exists validating these macroclimatic thresholds for Indian tomato pathosystems. Rule remains research-pending.",
+      "research_sources": [
+        "Rotem, J. (1994). The Genus Alternaria: Biology, Epidemiology, and Pathogenicity. APS Press, St. Paul, MN.",
+        "Madden, L., Pennypacker, S. P., & MacNab, A. A. (1978). FAST, a forecast system for Alternaria solani on tomato. Phytopathology, 68: 1354-1358.",
+        "Sherf, A. F., & MacNab, A. A. (1986). Vegetable Diseases and Their Control (2nd ed.). John Wiley & Sons."
+      ],
+      "required_variables": [
+        "temperature_2m",
+        "relative_humidity_2m"
+      ],
+      "optional_variables": [
+        "precipitation"
+      ],
+      "limitations": "2m ambient relative humidity cannot be inferred as leaf wetness duration. Macroclimatic model estimates do not reflect boundary-layer moisture in tomato foliage.",
+      "provisional_environmental_parameters": {
+        "temp_favorable_min_c": 20.0,
+        "temp_favorable_max_c": 30.0,
+        "temp_optimum_min_c": 24.0,
+        "temp_optimum_max_c": 28.0,
+        "humidity_favorable_min_pct": 75.0,
+        "humidity_high_risk_min_pct": 86.0,
+        "note": "Parameters preserved solely as research references. Not validated for active infection prediction on tomato in India."
+      }
+    },
+    "tomato_septoria_leaf_spot": {
+      "pathogen": "Septoria lycopersici",
+      "status": "research_pending",
+      "status_reason": "Epidemiological literature (Agrios 2005; Madden et al. 1978; Jones et al. 2014) establishes that Septoria lycopersici pycnidiospore germination requires prolonged free leaf water or near-100% RH for extended periods (>48 cumulative hours), suppressed above 30°C. Standard forecasting systems like TOM-CAST rely on measured leaf wetness sensors. Translating this to ambient 2m grid data without local Indian calibration is unvalidated. Rule remains research-pending.",
+      "research_sources": [
+        "Agrios, G. N. (2005). Plant Pathology (5th ed.). Elsevier Academic Press, pp. 433-434.",
+        "Madden, L., Pennypacker, S. P., & MacNab, A. A. (1978). FAST, a forecast system for Alternaria solani on tomato. Phytopathology, 68: 1354-1358.",
+        "Jones, J. B., Zitter, T. A., Momol, T. M., & Miller, S. A. (2014). Compendium of Tomato Diseases and Pests (2nd ed.). APS Press."
+      ],
+      "required_variables": [
+        "temperature_2m",
+        "relative_humidity_2m"
+      ],
+      "optional_variables": [
+        "precipitation"
+      ],
+      "limitations": "Requires leaf surface moisture duration not provided by 2m ambient weather feeds.",
+      "provisional_environmental_parameters": {
+        "temp_favorable_min_c": 18.0,
+        "temp_favorable_max_c": 27.0,
+        "temp_optimum_min_c": 20.0,
+        "temp_optimum_max_c": 25.0,
+        "temp_lethal_max_c": 32.0,
+        "humidity_favorable_min_pct": 75.0,
+        "humidity_high_risk_min_pct": 90.0,
+        "note": "Parameters preserved solely as research references. Not validated for active infection prediction on tomato in India."
+      }
+    },
+    "tomato_bacterial_spot": {
+      "pathogen": "Xanthomonas perforans",
+      "status": "research_pending",
+      "status_reason": "Jones et al. (2000, 2014) and Stall et al. (2009) document thermal optimum (24-30°C) and the necessity of free water and rain splash for stomatal entry and canopy dispersal of Xanthomonas perforans. However, specific numerical thresholds on 10m wind speed (e.g. 2.5 m/s) and ambient 2m RH have not been calibrated or validated against Indian open-field or greenhouse tomato disease incidence. Rule remains research-pending.",
+      "research_sources": [
+        "Jones, J. B., Bouzar, H., Stall, R. E., et al. (2000). Systematic analysis of xanthomonads associated with bacterial spot of tomato and pepper. Syst. Appl. Microbiol., 23(3): 415-425.",
+        "Stall, R. E., Jones, J. B., & Minsavage, G. V. (2009). Durability of resistance in tomato and pepper to xanthomonads causing bacterial spot. Annu. Rev. Phytopathol., 47: 265-284.",
+        "Jones, J. B., Zitter, T. A., Momol, T. M., & Miller, S. A. (2014). Compendium of Tomato Diseases and Pests (2nd ed.). APS Press."
+      ],
+      "required_variables": [
+        "temperature_2m",
+        "relative_humidity_2m"
+      ],
+      "optional_variables": [
+        "precipitation",
+        "wind_speed_10m"
+      ],
+      "limitations": "Wind speed at 10m height does not represent canopy-level wind turbulence or rain droplet impact energy. Ambient RH does not quantify free moisture on leaves.",
+      "provisional_environmental_parameters": {
+        "temp_favorable_min_c": 22.0,
+        "temp_favorable_max_c": 32.0,
+        "temp_optimum_min_c": 24.0,
+        "temp_optimum_max_c": 30.0,
+        "humidity_favorable_min_pct": 75.0,
+        "humidity_high_risk_min_pct": 85.0,
+        "wind_splash_threshold_ms": 2.5,
+        "note": "Parameters preserved solely as research references. Not validated for active infection prediction on tomato in India."
+      }
+    }
+  }
+}

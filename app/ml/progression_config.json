@@ -1,0 +1,16 @@
+{
+  "provisional_disclaimer": "Provisional prototype thresholds for longitudinal research. Requires agronomic calibration per cultivar.",
+  "min_capture_reliability": 0.50,
+  "min_laplacian_variance": 80.0,
+  "max_blur_disparity": 0.60,
+  "min_lab_hist_correlation": 0.65,
+  "max_geometry_disparity": 0.40,
+  "weights": {
+    "lighting": 0.40,
+    "blur": 0.30,
+    "geometry": 0.30
+  },
+  "trajectory_deadband_percent": 3.0,
+  "min_elapsed_hours": 0.0
+}
+

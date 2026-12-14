@@ -53,6 +53,23 @@ Crop diseases represent one of the most critical threats to global agricultural 
 - **Explainability**: Integrated **Grad-CAM** visual attention mapping hooking the final convolutional layer of MobileNetV3 to display where the model focused its feature extraction.
 - **Scope**: Serves as the foundational diagnostic engine that triggers downstream severity estimation, advisory, and reporting workflows.
 
+#### Initial Target Disease Classes — Phase 2 Approved
+
+> **Note**: The five classes below represent the approved initial scope for Phase 2 dataset curation and model training. Expansion to additional crops or diseases requires a separate scope approval.
+
+| # | PlantVillage Folder Name | CROPCARE AI Standard Label | Condition | Pathogen |
+|---|---|---|---|---|
+| 1 | `Tomato___healthy` | `tomato_healthy` | Healthy (no severity) | — |
+| 2 | `Tomato___Early_blight` | `tomato_early_blight` | Diseased | *Alternaria solani* |
+| 3 | `Tomato___Late_blight` | `tomato_late_blight` | Diseased | *Phytophthora infestans* |
+| 4 | `Tomato___Septoria_leaf_spot` | `tomato_septoria_leaf_spot` | Diseased | *Septoria lycopersici* |
+| 5 | `Tomato___Bacterial_spot` | `tomato_bacterial_spot` | Diseased | *Xanthomonas* spp. |
+
+**Primary Dataset**: PlantVillage (CC0 Public Domain — Hughes & Salathé, 2015).  
+**Secondary Dataset**: PlantDoc — requires per-image source and licence review before use. See `docs/dataset/DATASET_SOURCES.md`.  
+**Label Format Convention**: PlantVillage uses three underscores (`___`) between crop and disease name. CROPCARE AI standard labels use lowercase snake_case.  
+**Healthy Classification**: `Tomato___healthy` / `tomato_healthy` is classified as a distinct condition. It is **not** a severity tier and carries no severity score.
+
 ---
 
 ### 3.2 Five Mandatory Advanced Features

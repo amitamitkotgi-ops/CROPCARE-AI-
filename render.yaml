@@ -1,0 +1,56 @@
+services:
+  - type: web
+    name: cropcare-ai-backend
+    runtime: python
+    plan: standard
+    region: singapore
+    buildCommand: pip install -r requirements-backend.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: cropcare-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: CROPCARE_ENV
+        value: "production"
+      - key: CROPCARE_LOCAL_DEMO_MODE
+        value: "false"
+      - key: CROPCARE_DB_PATH
+        value: "/data/cropcare_ai.db"
+      - key: CROPCARE_RATE_LIMIT_DB_PATH
+        value: "/data/otp_ip_ratelimits.db"
+      - key: CROPCARE_MODEL_PATH
+        value: "/data/models/best_model.pth"
+      - key: CROPCARE_RAG_KNOWLEDGE_DIR
+        value: "/data/knowledge/processed"
+      - key: CROPCARE_RAG_FTS_DB_PATH
+        value: "/data/knowledge/processed/knowledge_fts.db"
+      - key: CROPCARE_RAG_SEMANTIC_INDEX_PATH
+        value: "/data/knowledge/processed/semantic_index.npz"
+      - key: CROPCARE_RAG_EMBEDDING_MODEL_PATH
+        value: "/data/knowledge/processed/embedding_model.joblib"
+      - key: CROPCARE_AUTH_SECRET_KEY
+        sync: false
+      - key: CROPCARE_PIN_PEPPER
+        sync: false
+      - key: CROPCARE_OTP_PEPPER
+        sync: false
+      - key: CROPCARE_CORS_ORIGINS
+        sync: false
+      - key: CROPCARE_STAFF_CREDENTIALS_JSON
+        sync: false
+      - key: CROPCARE_SMS_PROVIDER
+        value: "fast2sms"
+      - key: CROPCARE_FAST2SMS_API_KEY
+        sync: false
+      - key: CROPCARE_FAST2SMS_OTP_ID
+        sync: false
+      - key: LLM_PROVIDER
+        value: "openai"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: "gpt-4o-mini"

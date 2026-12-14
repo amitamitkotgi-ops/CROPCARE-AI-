@@ -1,2 +1,1 @@
-"""API router package."""
-
+"""CROPCARE AI - REST API Package."""

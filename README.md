@@ -155,14 +155,43 @@ pip install fastapi uvicorn pydantic sqlalchemy pillow opencv-python-headless nu
 
 ## 7. Running the Application
 
-### Start the Backend REST API
+### Configure Local Environment (`.env`)
+Copy `.env.example` to `.env` and set 32+ byte secrets for `CROPCARE_AUTH_SECRET_KEY`, `CROPCARE_PIN_PEPPER`, and `CROPCARE_OTP_PEPPER` (for offline/demo mode without external LLM or SMS APIs, keep `LLM_PROVIDER="mock"` and `CROPCARE_SMS_PROVIDER="mock"`).
+
+### Start the Backend REST API (Terminal 1)
 Run the Uvicorn ASGI server from the project root:
 ```powershell
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 - API Root: `http://127.0.0.1:8000/`
+- Health Check: `http://127.0.0.1:8000/api/health`
 - Interactive Swagger UI: `http://127.0.0.1:8000/docs`
 - ReDoc Documentation: `http://127.0.0.1:8000/redoc`
+
+### Start the Streamlit Frontend (Terminal 2)
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run frontend/app.py --server.port 8501 --server.address 127.0.0.1
+```
+- Farmer & Expert UI: `http://127.0.0.1:8501`
+- Sample leaf images for demo uploads: `data/processed/test/<class_name>/`
+
+### Local Academic Demo Authentication (Mock SMS Mode)
+Because CROPCARE AI is configured with `CROPCARE_SMS_PROVIDER="mock"` for local development and academic evaluation, real SMS delivery is intentionally not configured and the UI displays:
+> *"Notice: Real SMS delivery is not yet configured. Mock/test mode never exposes OTP codes in the UI."*
+
+This warning is expected by design (OTPs are never exposed in the UI or application logs). To register or sign in during a local academic demo (`CROPCARE_ENV=development` or `staging`; **disabled in `production`**):
+- **Option A — Direct Demo Sign In (Recommended for Live Faculty Demo):**
+  Seed a local demo farmer account and sign in on the **Sign In** tab with Mobile + 4-digit PIN:
+  ```powershell
+  .\.venv\Scripts\python.exe scripts/demo_auth_helper.py seed-farmer --mobile 9845099002 --pin 4829 --name "Demo Farmer" --lang en
+  ```
+- **Option B — Demonstrate the 3-Step OTP Registration / Reset UI:**
+  1. Click **Send OTP** on the **Register** (or **Forgot PIN**) tab in Streamlit.
+  2. Assign a known 6-digit test code to that pending challenge in the local DB:
+     ```powershell
+     .\.venv\Scripts\python.exe scripts/demo_auth_helper.py set-latest-otp --mobile 9845099002 --otp 123456
+     ```
+  3. Enter `123456` in **Verify OTP** and set your 4-digit PIN in the UI.
 
 ---
 

@@ -1,0 +1,116 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "module": "geodisease_intelligence",
+    "created_at": "2026-11-14",
+    "status": "PROVISIONAL",
+    "disclaimer": "Hotspot Severity Index (HSI) weights, thresholds, and trend-velocity thresholds in this configuration are PROVISIONAL and have NOT been validated against regional epidemiological field data. HSI is a composite data-quality index intended for internal triage and research purposes only. It MUST NOT be presented as a clinically or scientifically validated disease-risk probability, nor as a substitute for expert field diagnosis. All weights require regional calibration before operational deployment.",
+    "cautious_statement": "High HSI indicates elevated diagnostic activity in a geographic cluster, not confirmed disease incidence. Report volume alone does not establish disease spread."
+  },
+  "hsi": {
+    "config_version": "1.0.0",
+    "minimum_evidence": {
+      "min_distinct_plants": 3,
+      "min_total_reports": 3,
+      "description": "Minimum distinct contributing plant entities and total reports required to compute a non-indeterminate HSI. Below these thresholds, HSI is returned as INDETERMINATE."
+    },
+    "components": {
+      "severity_score": {
+        "weight": 0.30,
+        "description": "Weighted proportion of High and Medium severity reports in the cluster.",
+        "severity_weights": {
+          "High": 1.0,
+          "Medium": 0.5,
+          "Low": 0.1
+        },
+        "note": "PROVISIONAL: Severity tier weights are not validated against crop-loss or yield-impact data."
+      },
+      "concentration_score": {
+        "weight": 0.25,
+        "description": "Logarithmic compression of total report volume relative to distinct plant count. Penalises bulk reporting from few plants.",
+        "log_base": 10,
+        "note": "PROVISIONAL: Compression factor requires calibration against realistic field reporting rates."
+      },
+      "verification_score": {
+        "weight": 0.25,
+        "description": "Proportion of cluster reports that carry expert verification (EXPERT_VERIFIED or EXPERT_REVISED).",
+        "note": "PROVISIONAL: Verification coverage directly moderates evidence quality but expert throughput varies by region."
+      },
+      "recency_score": {
+        "weight": 0.20,
+        "description": "Exponential decay weighting that down-weights older reports within the cluster observation window.",
+        "decay_half_life_days": 14,
+        "note": "PROVISIONAL: Half-life of 14 days chosen to match the trend window; not validated against pathogen biology."
+      }
+    },
+    "tiers": {
+      "HIGH": {
+        "min_score": 0.65,
+        "label": "HIGH",
+        "description": "Elevated diagnostic concentration — recommend field verification"
+      },
+      "MODERATE": {
+        "min_score": 0.35,
+        "label": "MODERATE",
+        "description": "Moderate diagnostic activity — monitor for trend changes"
+      },
+      "LOW": {
+        "min_score": 0.0,
+        "label": "LOW",
+        "description": "Low diagnostic activity — routine surveillance"
+      }
+    },
+    "indeterminate_label": "INDETERMINATE",
+    "indeterminate_description": "Insufficient evidence to compute a reliable HSI for this cluster (below minimum entity or report threshold)."
+  },
+  "trend": {
+    "config_version": "1.0.0",
+    "window_days": 14,
+    "classification": {
+      "INCREASING": {
+        "threshold_ratio": 1.25,
+        "description": "Current window exceeds baseline by >= 25%"
+      },
+      "DECREASING": {
+        "threshold_ratio": 0.80,
+        "description": "Current window is <= 80% of baseline"
+      },
+      "STABLE": {
+        "description": "Current window is within 80%-124% of baseline"
+      },
+      "INSUFFICIENT_DATA": {
+        "description": "Current or combined window totals fewer than min_total_reports reports from at least min_distinct_plants distinct plants"
+      }
+    },
+    "minimum_evidence": {
+      "min_total_reports_combined": 3,
+      "min_distinct_plants_combined": 2,
+      "description": "Minimum combined (current + baseline) reports and distinct plants required for a classified trend. Below this, INSUFFICIENT_DATA is returned."
+    },
+    "zero_baseline_rule": "If baseline_cases == 0 and current_cases > 0, classify as INCREASING. If both are 0, classify as INSUFFICIENT_DATA.",
+    "note": "PROVISIONAL: Classification thresholds (1.25, 0.80) are not validated against epidemiological literature and require calibration."
+  },
+  "evidence_quality": {
+    "classification": {
+      "STRONG": {
+        "min_distinct_plants": 10,
+        "min_verification_ratio": 0.5,
+        "description": "High entity count with substantial expert verification coverage"
+      },
+      "MODERATE": {
+        "min_distinct_plants": 5,
+        "min_verification_ratio": 0.2,
+        "description": "Moderate entity count with partial verification"
+      },
+      "WEAK": {
+        "min_distinct_plants": 3,
+        "min_verification_ratio": 0.0,
+        "description": "Minimum k-anonymity threshold met; unverified reports only"
+      },
+      "INSUFFICIENT": {
+        "description": "Below minimum entity threshold (k < 3) — no HSI computed"
+      }
+    }
+  }
+}
+

@@ -15,8 +15,12 @@ datasets/
 *.onnx
 checkpoints/
 *.db
+*.db-shm
+*.db-wal
 *.sqlite
 *.sqlite3
+backups/
+staging/
 .vscode/
 .idea/
 *.log

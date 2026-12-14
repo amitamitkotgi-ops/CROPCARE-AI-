@@ -1,0 +1,516 @@
+/* ==========================================================================
+   CROPCARE AI — Enterprise Agricultural Technology Design System Tokens
+   Phase 11.4 Stage 1 — Shared Visual Foundation Stylesheet
+   Approved Palette:
+     - Forest Green : #1B4332
+     - Olive Green  : #4F5D2F
+     - Off White    : #FAFBF8
+     - Charcoal     : #1F2421
+     - Pure White   : #FFFFFF
+   Typography: Inter / Segoe UI, Noto Sans Kannada
+   ========================================================================== */
+
+/* 1. Typography Imports */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap');
+
+/* 2. Global CSS Custom Properties */
+:root {
+  /* Approved Brand Core Palette */
+  --color-primary: #1B4332;         /* Deep Forest Green */
+  --color-primary-light: #2D6A4F;   /* Botanical Foliage Green */
+  --color-primary-subtle: #E8F5E9;  /* Soft Forest Tint */
+  --color-secondary: #4F5D2F;       /* Olive Green */
+  --color-secondary-light: #708238; /* Olive Light */
+  --color-secondary-subtle: #F4F6F0;/* Olive Tint Surface */
+  --color-accent-sand: #DDA15E;     /* Earthy Sand Accent */
+
+  /* Neutral Surfaces */
+  --color-canvas: #FAFBF8;          /* Approved Off-White outdoor canvas */
+  --color-canvas-alt: #F4F6F0;      /* Slightly darker earthy canvas */
+  --color-surface: #FFFFFF;         /* Solid white card surface */
+  --color-border: #E2E8F0;          /* Crisp light border */
+  --color-border-dark: #CBD5E1;     /* High-contrast border for field mode */
+
+  /* High-Contrast Typography */
+  --color-text-primary: #1F2421;    /* Approved Charcoal (>12:1 WCAG AAA) */
+  --color-text-secondary: #47524B;  /* Muted Charcoal Slate */
+  --color-text-muted: #68736C;      /* Caption / Subtitle Grey */
+  --color-text-inverse: #FFFFFF;    /* Pure White */
+
+  /* Functional Semantic Status Tokens */
+  --color-status-healthy: #1B4332;
+  --color-status-healthy-bg: #E8F5E9;
+  --color-status-low: #B45309;      /* Low / Provisional Amber */
+  --color-status-low-bg: #FEF3C7;
+  --color-status-medium: #C2410C;   /* Moderate Orange */
+  --color-status-medium-bg: #FFEDD5;
+  --color-status-high: #991B1B;     /* High Alert Red */
+  --color-status-high-bg: #FEE2E2;
+
+  /* Approved Typography Font Stacks */
+  --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --font-kannada: 'Noto Sans Kannada', 'Inter', 'Segoe UI', 'Kedage', 'Tunga', sans-serif;
+  --font-mono: 'Consolas', 'Menlo', 'Monaco', monospace;
+
+  /* Elevation Shadows (Clean & Premium) */
+  --shadow-sm: 0 1px 3px rgba(31, 36, 33, 0.06), 0 1px 2px rgba(31, 36, 33, 0.04);
+  --shadow-md: 0 4px 8px -1px rgba(27, 67, 50, 0.08), 0 2px 4px -1px rgba(31, 36, 33, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(27, 67, 50, 0.10), 0 4px 6px -2px rgba(31, 36, 33, 0.05);
+
+  /* Geometry & Rhythm */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+/* 3. Base Streamlit App Canvas */
+.stApp {
+  background-color: var(--color-canvas) !important;
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-sans), var(--font-kannada) !important;
+  line-height: 1.55;
+}
+
+/* Ensure Kannada characters render crisp with generous line-height for ottakshara */
+[lang="kn"], .kannada-text {
+  font-family: var(--font-kannada) !important;
+  line-height: 1.68;
+}
+
+/* Streamlit Main Block Container Padding */
+.main .block-container {
+  padding-top: 1.75rem !important;
+  padding-bottom: 4.5rem !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  max-width: 1200px !important;
+}
+
+/* 4. Sidebar Branding & Simplified Farmer Navigation */
+[data-testid="stSidebar"] {
+  background-color: #F6F8F3 !important;
+  border-right: 1px solid var(--color-border-dark) !important;
+}
+
+[data-testid="stSidebar"] .block-container {
+  padding-top: 1.25rem !important;
+  padding-left: 1.15rem !important;
+  padding-right: 1.15rem !important;
+}
+
+/* Sidebar Brand Header */
+.ag-sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0 1rem 0;
+  border-bottom: 1px solid var(--color-border-dark);
+  margin-bottom: 1rem;
+}
+
+.ag-sidebar-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ag-sidebar-subtitle {
+  font-size: 0.78rem;
+  color: var(--color-secondary);
+  font-weight: 600;
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+
+/* Friendly Active Crop Pill in Sidebar */
+.ag-active-crop-pill {
+  background: var(--color-primary-subtle);
+  border: 1px solid #A7F3D0;
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.82rem;
+  color: var(--color-primary);
+  margin: 0.75rem 0;
+  line-height: 1.45;
+}
+
+/* Nav Section Divider Label */
+.ag-nav-cluster-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-secondary);
+  margin-top: 0.85rem;
+  margin-bottom: 0.45rem;
+  padding-left: 0.25rem;
+}
+
+/* Separated Expert Portal Footer Section in Sidebar */
+.ag-sidebar-expert-divider {
+  margin-top: 1.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--color-border-dark);
+}
+
+/* 5. White Card & Container Components */
+.ag-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.ag-card:hover {
+  border-color: var(--color-secondary);
+  box-shadow: var(--shadow-md);
+}
+
+.ag-card-accent-forest {
+  border-left: 5px solid var(--color-primary) !important;
+}
+
+.ag-card-accent-olive {
+  border-left: 5px solid var(--color-secondary) !important;
+}
+
+.ag-card-header {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* 6. Farmer Summary Metric Stat Tiles */
+.ag-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.ag-stat-tile {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-dark);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.ag-stat-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.ag-stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.15;
+  font-family: var(--font-sans), var(--font-kannada);
+}
+
+.ag-stat-subtext {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.4rem;
+}
+
+/* 7. Unified Page Header Banner */
+.ag-page-header {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-dark);
+  border-left: 6px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.35rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ag-page-header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ag-page-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.ag-page-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin: 0.35rem 0 0 0;
+  line-height: 1.5;
+}
+
+.ag-page-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 8. Status Badges & Provenance Tags (AI Unverified vs Expert Verified) */
+.ag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.ag-badge-verified {
+  background: var(--color-status-healthy-bg);
+  color: var(--color-status-healthy);
+  border-color: #86EFAC;
+}
+
+.ag-badge-prediction {
+  background: var(--color-status-low-bg);
+  color: var(--color-status-low);
+  border-color: #FCD34D;
+}
+
+.ag-badge-high {
+  background: var(--color-status-high-bg);
+  color: var(--color-status-high);
+  border-color: #FCA5A5;
+}
+
+.ag-badge-neutral {
+  background: #F1F5F9;
+  color: #475569;
+  border-color: #CBD5E1;
+}
+
+.ag-badge-mode {
+  background: var(--color-secondary-subtle);
+  color: var(--color-primary);
+  border: 1px solid #C7D2B9;
+  font-weight: 600;
+}
+
+/* 9. Provisional Severity Progress Meter */
+.ag-severity-meter {
+  width: 100%;
+  height: 10px;
+  background-color: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.45rem 0;
+}
+
+.ag-severity-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* 10. Alert Banners (Info, Warning, Danger, Offline) */
+.ag-alert {
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  border-left: 5px solid;
+}
+
+.ag-alert-info {
+  background: #F0FDF4;
+  border-color: var(--color-primary);
+  color: #14532D;
+}
+
+.ag-alert-warning {
+  background: #FFFBEB;
+  border-color: var(--color-status-low);
+  color: #78350F;
+}
+
+.ag-alert-danger {
+  background: #FEF2F2;
+  border-color: var(--color-status-high);
+  color: #7F1D1D;
+}
+
+/* 11. Empty & Unavailable States */
+.ag-empty-state {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-dark);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  margin: 1.25rem 0;
+}
+
+.ag-empty-icon {
+  font-size: 2.35rem;
+  margin-bottom: 0.65rem;
+  color: var(--color-secondary);
+}
+
+.ag-empty-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.35rem;
+}
+
+.ag-empty-text {
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  max-width: 500px;
+  margin: 0 auto 1rem auto;
+  line-height: 1.55;
+}
+
+/* 12. Institutional Attribution Footer */
+.ag-footer {
+  margin-top: 3rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--color-border-dark);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.ag-footer-institutions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 0.65rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.ag-footer-disclaimer {
+  color: var(--color-text-secondary);
+  font-size: 0.74rem;
+}
+
+/* 13. Large Readable Farmer Buttons (48px Touch Target) */
+div.stButton > button {
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-inverse) !important;
+  border: 1px solid var(--color-primary) !important;
+  border-radius: var(--radius-md) !important;
+  font-weight: 600 !important;
+  font-size: 0.92rem !important;
+  padding: 0.55rem 1.15rem !important;
+  min-height: 48px !important;
+  transition: all 0.15s ease-in-out !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+div.stButton > button:hover {
+  background-color: var(--color-primary-light) !important;
+  border-color: var(--color-primary-light) !important;
+  color: var(--color-text-inverse) !important;
+}
+
+div.stButton > button:active {
+  background-color: #143526 !important;
+}
+
+/* Secondary Button Styling */
+div.stButton > button[kind="secondary"] {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border-dark) !important;
+}
+
+div.stButton > button[kind="secondary"]:hover {
+  background-color: var(--color-secondary-subtle) !important;
+  border-color: var(--color-secondary) !important;
+  color: var(--color-primary) !important;
+}
+
+/* Streamlit Input & Selectbox Overrides */
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border-dark) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--color-text-primary) !important;
+  min-height: 44px !important;
+}
+
+/* 14. Compact Mobile Navigation Bar & Responsive Breakpoints */
+.ag-mobile-nav-header {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .main .block-container {
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+    padding-top: 0.9rem !important;
+    padding-bottom: 5.5rem !important;
+  }
+
+  .ag-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ag-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.15rem;
+  }
+
+  .ag-page-title {
+    font-size: 1.25rem;
+  }
+
+  .ag-footer-institutions {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .ag-mobile-nav-header {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 1.25rem 0 0.4rem 0;
+    text-align: center;
+  }
+}
